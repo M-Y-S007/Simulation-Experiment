@@ -1,0 +1,124 @@
+\documentclass{ctexart}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+
+\begin{document}
+\title{1.16仿真实验}
+\author{马宇烁}
+\date{}
+\maketitle
+
+\section{实验内容}
+\noindent{利用Multisim 研究图P 1. 4 所示电路在\(R\) 的阻值变化时二极管的直流电压和交流电流的变化，并总结仿真结果。}
+
+\begin{figure}[H] % 使用 [H] 强制锁定在这里
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure1.pdf}
+    \caption{仿真测试电路} % 补上标题
+    \label{fig:circuit}
+\end{figure}
+
+\section{实验电路}
+\subsection{元件}
+\noindent{二极管：1BH62\\
+\(C_1\)：\(100\,\mu\mathrm{F}\)\\
+\(R_1\)：\(500\,\Omega\)\\
+\(V_1\)：10mV，1kHz交流电\\
+\(V_2\)：12V直流电源}
+
+\subsection{电路搭建}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure2.pdf}
+    \caption{实验电路搭建}
+\end{figure}
+
+\section{实验}
+\subsection{\(R\)的阻值变化时二极管的直流电压的变化}
+\subsubsection{设置}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure3.pdf}
+    \caption{直流电压扫描参数设置}
+\end{figure}
+
+\subsubsection{结果}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure4.pdf}
+    \caption{直流分析结果(1)}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure7.pdf}
+    \caption{直流分析结果(2)}
+\end{figure}
+
+\begin{table}[H] % 表格也锁定
+    \centering
+    \caption{R阻值变化对直流电压的影响} % 表格必须有标题
+    \label{tab:sweep_dc} % 修正了 label，避免和后面的表格重名
+    \begin{tabular}{cccc}
+        \toprule
+        序号 & 变量 & 参数设置 (resistance) & 工作点电压 \\ % 修正了表头
+        \midrule
+        1 & I(D1) & 400 & 881.67 mV \\
+        2 & I(D1) & 466.66 & 865.65 mV \\
+        3 & I(D1) & 533.33 & 851.78 mV \\
+        4 & I(D1) & 600 & 839.56 mV \\
+        5 & I(D1) & 666.66 & 828.63 mV \\
+        6 & I(D1) & 733.33 & 818.75 mV \\
+        7 & I(D1) & 800 & 809.73 mV \\
+        8 & I(D1) & 866.66 & 801.44 mV \\
+        9 & I(D1) & 933.33 & 793.76 mV \\
+        10 & I(D1) & 1000 & 786.62 mV \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{结论}
+实验结果表明，二极管的直流电压随着\(R\)的阻值增大而减小，因为\(R\)增大是使得二极管中的直流电流减小，从而使直流电压减小。
+
+实际二极管的正向电压并不是0.7\(V\)，对于不同电流，二极管的压降是不同的。
+
+\subsection{\(R\)的阻值变化时二极管的交流电流的变化}
+\subsubsection{设置}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure6.pdf}
+    \caption{交流电流扫描参数设置}
+\end{figure}
+
+\subsubsection{结果}
+利用万用表交流电流档分别测量\(R\)为不同值时二极管的交流电流，数据如下表所示：
+
+\begin{table}[H]
+    \centering
+    \caption{R阻值变化对交流电流的影响} % 加上表格标题
+    \label{tab:sweep_ac} % 修正了 label
+    \begin{tabular}{cccc}
+        \toprule
+        序号 & 变量 & 参数设置 & 交流电流 (I(D1)) \\ % 修正了表头，之前写成电压了
+        \midrule
+        1 & I(D1) & 400 & 1.71 mA \\
+        2 & I(D1) & 466.66 & 1.509 mA \\
+        3 & I(D1) & 533.33 & 1.341 mA \\
+        4 & I(D1) & 600 & 1.206 mA \\
+        5 & I(D1) & 666.66 & 1.059 mA \\
+        6 & I(D1) & 733.33 & 1.002 mA \\
+        7 & I(D1) & 800 & 923.315 \(\mu \)A \\
+        8 & I(D1) & 866.66 & 855.973 \(\mu \)A \\
+        9 & I(D1) & 933.33 & 797.667 \(\mu \)A \\
+        10 & I(D1) & 1000 & 746.721 \(\mu \)A \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsubsection{结论}
+交流电流随着\(R\)的阻值的增大而减小。因为二极管的交流压降在\(R\)变化时基本不变，\(R\)的增大使二极管中的直流电流减小，从而使二极管的动态电阻增大，导致交流电流减小。
+
+\end{document}

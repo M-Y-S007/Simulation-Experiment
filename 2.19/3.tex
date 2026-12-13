@@ -1,0 +1,163 @@
+\documentclass{ctexart}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{pifont}
+\usepackage{graphicx}
+
+\begin{document}
+\title{2.19仿真实验}
+\author{马宇烁2025216673}
+\date{}
+\maketitle
+
+\section{实验内容}
+\noindent{利用Multisim分析图P2.5所示电路中\(R_{\mathrm{b}}\)，\(R_{\mathrm{c}}\)和晶体管参数变化对\(Q\)点,\(\dot{A}_u\),\(R_{\mathrm{i}}\),\(R_{\mathrm{o}}\)和\(U_{\mathrm{om}}\)的影响}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure1.pdf}
+    \caption{仿真测试电路}
+\end{figure}
+\newpage
+
+\section{实验电路}
+\subsection{元件}
+\noindent{\(V_{\mathrm{cc}}\)：15V\\
+\(R_{\mathrm{b}}\)：\SI{510}{\kilo\ohm}\\
+\(R_{\mathrm{c}}\)：\SI{5}{\kilo\ohm}\\
+\(R_{\mathrm{L}}\)：\SI{5}{\kilo\ohm}\\
+\(R_{\mathrm{s}}\)：\SI{2}{\kilo\ohm}\\
+\(C_1\)：10\(\mu \)F\\
+\(C_2\)：10\(\mu \)F\\
+XMM1：测量\(I_{\mathrm{BQ}}\)\\
+XMM2：测量\(I_{\mathrm{CQ}}\)\\
+XMM3：测量\(U_{\mathrm{CEQ}}\)\\
+XFG1：信号源 1kHz, 峰值为1mV的电压信号\\
+XSC1：四踪示波器（当双踪使用）观察是否失真\\
+晶体管：虚拟晶体管，方便改参数
+}
+
+\subsection{电路搭建}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{figure2.pdf}
+    \caption{仿真测试电路搭建}
+\end{figure}
+\newpage
+
+\section{实验原理}
+\noindent{电压源信号有效值为\(U_{\mathrm{s}}\)利用仪器测出\(I_{\mathrm{BQ}}\)，\(I_{\mathrm{CQ}}\)，\(U_{\mathrm{CEQ}}\)，输入电压有效值\(U_{\mathrm{i}}\)，空载输出电压有效值\(U_{\mathrm{o1}}\)，带负载输出电压有效值\(U_{\mathrm{o2}}\)则有：}
+
+\begin{gather*}
+    \dot{A}_u = \frac{U_{\mathrm{o2}}}{U_{\mathrm{i}}} \\[1em]
+    R_{\mathrm{i}} = \frac{U_{\mathrm{i}}}{U_{\mathrm{s}} - U_{\mathrm{i}}} \cdot R_{\mathrm{s}} \\[1em]
+    R_{\mathrm{o}} = \left( \frac{U_{\mathrm{o1}}}{U_{\mathrm{o2}}} - 1 \right) \cdot R_{\mathrm{L}}
+\end{gather*}
+
+\section{实验}
+\subsection{\(R_{\mathrm{b}}\)对\(Q\)点,\(\dot{A}_u\),\(R_{\mathrm{i}}\),和\(R_{\mathrm{o}}\)的影响}
+\noindent{放大倍数\(\beta=60\),\(r_{\mathrm{bb}'}\)=100\(\Omega\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data1}
+    \resizebox{\textwidth}{!}{
+        % 注意这里的列定义加上了 | 竖线
+        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+            \hline % 顶部横线
+            \(R_{\mathrm{b}}\)/k\(\Omega\) & \(I_{BQ}\)/\(\mu \)A & \(I_{\mathrm{CQ}}\)/mA & \(U_{\mathrm{CEQ}}\)/V & \(U_{\mathrm{i}}\)/mV & \(U_{\mathrm{o1}}\)/mV & \(U_{\mathrm{o2}}\)/mV & \(\dot{A}_u\) & \(R_{\mathrm{i}}\)/k\(\Omega\) & \(R_{\mathrm{o}}\)/k\(\Omega\) \\
+            \hline % 表头下的横线
+            510 & 27.862 & 1.672 & 6.642 & 0.239789 & 69.953 & 34.977 & -145.866 & 1.02647 & 5.132349 \\
+            \hline
+            610 & 23.303 & 1.398 & 8.009 & 0.266206 & 66.001 & 33.001 & -123.968 & 1.207848 & 6.039238 \\
+            \hline
+            710 & 20.027 & 1.202 & 8.992 & 0.289789 & 62.472 & 31.236 & -107.789 & 1.389172 & 6.945862 \\
+            \hline % 底部横线
+        \end{tabular}
+    }
+\end{table}
+\noindent 当 \(R_b\) 增大时，\(I_{BQ}\) 减小，\(I_{CQ}\) 减小，\(U_{CEQ}\) 增大，\(|\dot{A}_u|\) 减小，\(R_i\) 增大。
+
+\subsection{\(R_{\mathrm{c}}\)对\(Q\)点,\(\dot{A}_u\),\(R_{\mathrm{i}}\),和\(R_{\mathrm{o}}\)的影响}
+\noindent{放大倍数\(\beta=60\),\(r_{\mathrm{bb}'}\)=100\(\Omega\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data2} % 修改了 label 防冲突
+    \resizebox{\textwidth}{!}{
+        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|}
+            \hline
+            \(R_{\mathrm{c}}\)/k\(\Omega\) & \(I_{\mathrm{BQ}}\)/\(\mu\)A & \(I_{\mathrm{CQ}}\)/mA & \(U_{\mathrm{CEQ}}\)/V & \(U_{\mathrm{i}}\)/mV & \(U_{\mathrm{o1}}\)/mV & \(U_{\mathrm{o2}}\)/mV & \(\dot{A}_u\) & \(R_{\mathrm{i}}\)/k\(\Omega\) & \(R_{\mathrm{o}}\)/k\(\Omega\) \\
+            \hline
+            3 & 27.862 & 1.672 & 9.985 & 0.239789 & 41.972 & 26.233 & -109.4   & 1.02647 & 5.132349 \\
+            \hline
+            4 & 27.862 & 1.672 & 8.313 & 0.239789 & 55.963 & 31.09  & -129.656 & 1.02647 & 5.132349 \\
+            \hline
+            5 & 27.862 & 1.672 & 6.642 & 0.239789 & 69.953 & 34.977 & -145.866 & 1.02647 & 5.132349 \\
+            \hline
+        \end{tabular}
+    }
+\end{table}
+\noindent 当 \(R_c\) 减小时，\(I_{BQ}\) 不变，\(I_{CQ}\) 基本不变，\(U_{CEQ}\) 增大，\(|\dot{A}_u|\) 减小，\(R_i\) 基本不变，\(R_o\) 减小。
+
+\subsection{晶体管参数变化对\(Q\)点,\(\dot{A}_u\),\(R_{\mathrm{i}}\),和\(R_{\mathrm{o}}\)的影响}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data3}
+    \resizebox{\textwidth}{!}{
+        \begin{tabular}{|c|c|c|c|c|c|c|c|c|c|c|}
+            \hline
+            \(\beta \) & \(r_{\mathrm{bb'}}\) & \(I_{\mathrm{BQ}}\)/\(\mu\)A & \(I_{\mathrm{CQ}}\)/mA & \(U_{\mathrm{CEQ}}\)/V & \(U_{\mathrm{i}}\)/mV & \(U_{\mathrm{o1}}\)/mV & \(U_{\mathrm{o2}}\)/mV & \(\dot{A}_u\) & \(R_{\mathrm{i}}\)/k\(\Omega\) & \(R_{\mathrm{o}}\)/k\(\Omega\) \\
+            \hline
+            60 & 100 & 27.862 & 1.672 & 6.642 & 0.239789 & 69.953 & 34.977 & -145.866 & 1.02647 & 5.132349 \\
+            \hline
+            60 & 200 & 27.857 & 1.671 & 6.643 & 0.254702 & 67.708 & 33.854 & -132.916 & 1.126257 & 5.631287 \\
+            \hline
+            50 & 100 & 27.871 & 1.394 & 8.032 & 0.239742 & 58.3   & 29.15  & -121.589 & 1.026165 & 5.130827 \\
+            \hline
+        \end{tabular}
+    }
+\end{table}
+\noindent 当 \(r_{bb'}\) 增大时，\(|\dot{A}_u|\) 减小，\(R_i\) 增大。当 \(\beta\) 减小时，\(|\dot{A}_u|\) 减小，\(R_i\) 变化不大。
+
+\subsection{\(R_{\mathrm{b}}\)，\(R_{\mathrm{c}}\)和晶体管参数变化对\(U_{\mathrm{om}}\)的影响 }
+利用Multisim中的虚拟仪器失真度分析仪测试最大不失真电压
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure3.pdf}
+\end{figure}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data4}
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|c|c|c|c|c|c|c|c|c|} 
+        \hline % 顶部横线
+        序号 & \(R_{\mathrm{b}}/\mathrm{k}\Omega\) & \(R_{\mathrm{c}}/\mathrm{k}\Omega\) & \(\beta\) & \(r_{\mathrm{bb}'}/\Omega\) & \(U_{\mathrm{i}}/\mathrm{mV}\) & 失真度/\% & \(+U_{\mathrm{o}\max}/\mathrm{mV}\) & \(-U_{\mathrm{o}\max}/\mathrm{mV}\) \\
+        \hline
+        1 & 510 & 5 & 60 & 100 & 12.605  & 5.000 & \(+2281\) & \(-2524\) \\
+        \hline
+        2 & 610 & 5 & 60 & 100 & 11.169  & 5.005 & \(+1745\) & \(-1928\) \\
+        \hline
+        3 & 510 & 4 & 60 & 100 & 12.608  & 5.001 & \(+2023\) & \(-2241\) \\
+        \hline
+        4 & 510 & 5 & 60 & 200 & 14.136  & 5.004 & \(+2335\) & \(-2581\) \\
+        \hline
+        5 & 510 & 5 & 50 & 100 & 12.608 & 5.000 & \(+1454\) & \(-1608\) \\
+        \hline % 底部横线
+    \end{tabular}
+\end{table}
+结论：
+\begin{enumerate}
+    \item \(R_b\) 增大导致 \(Q\) 点下移，更易发生截止失真，\(U_{\mathrm{o}\max}\) 幅值下降。
+    \item \(R_c\) 减小使交流负载线变陡、增益降低，\(U_{\mathrm{o}\max}\) 幅值下降。
+    \item \(r_{\mathrm{bb}'}\) 增大使输入分压 \(U_i\) 增加，\(U_{\mathrm{o}\max}\) 幅值微量上升。
+    \item \(\beta\) 减小导致电流放大能力减弱，\(U_{\mathrm{o}\max}\) 显著下降。
+\end{enumerate}
+
+\end{document}

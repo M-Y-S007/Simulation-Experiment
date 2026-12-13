@@ -1,0 +1,50 @@
+\documentclass{ctexart}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{siunitx}
+\begin{document}
+\title{1.17仿真实验}
+\author{马宇烁}
+\date{}
+\maketitle
+\section{实验内容}
+
+\noindent{利用Multisim研究图P1.10所示电路中的晶体管在\(u_{\mathrm{I}}\)为何值时从截止状态变为导通状态，\(u_{\mathrm{I}}\)为何值的时从放大状态变为饱和状态。}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure1.pdf}
+    \caption{仿真测试电路}
+\end{figure}
+\newpage
+\section{实验电路}
+\subsection{元件}
+\noindent{\(R_1\)：\SI{5}{\kilo\ohm}\\
+\(R_2\)：\SI{1}{\kilo\ohm}\\
+三极管：2N2222A\\
+$V_1$：12V\\
+$V_2$：0.8V} 
+\subsection{电路搭建}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure2.pdf}
+    \caption{实验电路搭建}
+\end{figure}
+\section{实验}
+\subsection{设置}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure3.pdf}
+    \caption{参数设置}
+\end{figure}
+\subsection{结果}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{figure4.pdf}
+\end{figure}
+\subsection{结论}
+\noindent{当$u_{\mathrm{I}}<0.5$V时输出电压\(u_{\mathrm{O}}\)基本不变,为电源电压,晶体管工作在截止状态。当0.5V$<u_{\mathrm{I}}<$1.2V时，晶体管工作在放大区，当$u_{\mathrm{I}}>$1.2V时，晶体管工作在饱和区\\}
+\noindent{结论:当$u_{\mathrm{I}}$约为0.5V时晶体管从截止状态变为导通状态，当$u_{\mathrm{I}}$约为1.2V时晶体管从放大状态变为饱和状态}
+\end{document}

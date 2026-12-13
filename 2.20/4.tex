@@ -1,0 +1,184 @@
+\documentclass{ctexart}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{geometry}
+\usepackage{float}
+\usepackage{siunitx}
+\usepackage{amsmath}
+\usepackage{pifont}
+\usepackage{graphicx}
+
+\begin{document}
+\title{2.20仿真实验}
+\author{马宇烁2025216673}
+\date{}
+\maketitle
+\section{实验内容}
+\noindent {电路如图P2.17所示。利用Multisim研究下列问题:\\
+(1)确定一组电路参数,使电路的$Q$点合适。\\
+(2)若输出电压波形底部失真，则可采取哪些措施？若输出电压波形顶部失真，则可采取哪些措施？调整$Q$点约在交流负载线的中点。\\
+(3)要想提高电路的电压放大能力，可采取哪些措施？}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure1.pdf}
+    \caption{仿真测试电路}
+\end{figure}
+\newpage
+\section{问题(1)}
+\subsection{选择合适的元器件}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure2.pdf}
+\end{figure}
+\noindent 选择Parameter Sweep选项，选择要确定合适值的元件，设定阻值的范围，并输出$V_{d}$，选择合适大小使得$V_{d}$介于6-8V即可\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure3.pdf}
+    \caption{电路搭建}
+\end{figure}
+\noindent {\(V_{DD} = 15\,\mathrm{V}\)\\
+\(V_1 : 10\,\mathrm{mV}\)，\(1\,\mathrm{kHz}\)\\
+\(Q_2\)： N沟道增强型MOS管\\
+\(R_d : 5\,\mathrm{k}\)$\Omega$\\
+\(R_{g2} : 333\,\mathrm{k}\)$\Omega$\\
+\(R_{g1} : 150\,\mathrm{k}\)$\Omega$\\
+\(R_{g3} : 2\,\mathrm{M}\)$\Omega$\\
+\(R_s : 500\,\Omega\)\\
+\(R_L : 5\,\mathrm{k}\)$\Omega$\\
+\(C_1 : 10\,\mu\mathrm{F}\)\\
+\(C_2 : 10\,\mu\mathrm{F}\)\\
+\(C_S : 100\,\mu\mathrm{F}\)\\
+XMM1：测 \(V_{\mathrm{GSQ}}\)\\
+XMM2：测 \(V_{\mathrm{DSQ}}\)\\
+XMM3：测 \(I_{\mathrm{DQ}}\)}
+\subsection{静态工作点的测量}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure4.pdf}
+    \caption{静态工作点测量}
+\end{figure}
+\noindent{
+    测得\\
+    \(U_{\mathrm{GSQ}}\)=5.879 V\\
+    \(U_{\mathrm{DSQ}}\)=3.821 V\\
+    \(I_{\mathrm{DQ}}\)=1.658 mA\\
+    设失真度为5\%，测得最大不失真电压峰值约为361.202mV\\
+    \(\dot{A}_u \approx 4.29\)
+}
+
+\section{问题(2)}
+\subsection{底部失真}
+\noindent 底部失真就是饱和失真\\
+\noindent 增大输入电压峰值到600mV，出现饱和失真
+\subsubsection{减小\(R_{\mathrm{d}}\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data1}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(R_{\mathrm{d}}/\mathrm{k}\Omega\) & \(+U_{\mathrm{om}}/\mathrm{V}\) & \(-U_{\mathrm{om}}/\mathrm{V}\) \\
+        \hline
+        10 & 1.2 & -0.523 \\
+        \hline
+        5 & 2.461 & -2.9 \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{减小\(R_{\mathrm{g1}}\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data2}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(R_{\mathrm{g1}}/\mathrm{k}\Omega\) & \(+U_{\mathrm{om}}/\mathrm{V}\) & \(-U_{\mathrm{om}}/\mathrm{V}\) \\
+        \hline
+        150 & 2.461 & -2.9 \\
+        \hline
+        200 & 1.74 & -0.9 \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{减小\(R_{\mathrm{g2}}\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data3}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(R_{\mathrm{g2}}/\mathrm{k}\Omega\) & \(+U_{\mathrm{om}}/\mathrm{V}\) & \(-U_{\mathrm{om}}/\mathrm{V}\) \\
+        \hline
+        333 & 2.461 & -2.9 \\
+        \hline
+        300 & 2.566 & -2.378 \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsection{顶部失真}
+\noindent 顶部失真即截止失真，将Rd调至600k\(\Omega\)\\
+\subsubsection{增大\(R_{\mathrm{g1}}\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data4}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(R_{\mathrm{g1}}/\mathrm{k}\Omega\) & \(+U_{\mathrm{om}}/\mathrm{V}\) & \(-U_{\mathrm{om}}/\mathrm{V}\) \\
+        \hline
+        150 & 0.956 & -1.404 \\
+        \hline
+        300 & 2.567 & -2.376 \\
+        \hline
+    \end{tabular}
+\end{table}
+\subsubsection{减小\(R_{\mathrm{g2}}\)}
+\begin{table}[H]
+    \centering
+    \caption{实验数据表}
+    \label{tab:data4}
+    \begin{tabular}{|c|c|c|}
+        \hline
+        \(R_{\mathrm{g2}}/\mathrm{k}\Omega\) & \(+U_{\mathrm{om}}/\mathrm{V}\) & \(-U_{\mathrm{om}}/\mathrm{V}\) \\
+        \hline
+        600 & 0.956 & -1.404 \\
+        \hline
+        300 & 2.559 & -2.376 \\
+        \hline
+    \end{tabular}
+\end{table}
+\noindent 当$V_{\mathrm{d}}$大约为7.5V时,$Q$点约在交流负载线的中点
+此时$R_{\mathrm{g2}}$=362k\(\Omega\)
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figure5.pdf}
+\end{figure}
+\section{问题(3)}
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5} % 增加行高，使表格不那么拥挤
+    \begin{tabular}{|c|c|c|c|c|}
+        \hline
+        \(R_{\mathrm{g1}}/\text{k}\Omega\) & \(R_{\mathrm{g2}}/\text{k}\Omega\) & \(R_{\mathrm{s}}/\text{k}\Omega\) & \(R_{\mathrm{d}}/\text{k}\Omega\) & \(|\dot{A}_{\mathrm{u}}|\) \\
+        \hline
+        160 & 333 & 0.5 & 5   & 4.7  \\
+        \hline
+        150 & 300 & 0.5 & 5   & 5     \\
+        \hline
+        150 & 333 & 0.4 & 5   & 4.87  \\
+        \hline
+        150 & 333 & 0.5 & 6  & 4.94  \\
+        \hline
+        150 & 333 & 0.5 & 5   & 4.57  \\
+        \hline
+        200 & 333 & 0.5 & 5   & 1.19  \\
+        \hline
+        150 & 333 & 0.5 & 10   & 1.13  \\
+        \hline
+    \end{tabular}
+\end{table}
+\noindent 增大\(R_{\mathrm{g1}}\),减小\(R_{\mathrm{g2}}\),减小\(R_{\mathrm{s}}\),和增大\(R_{\mathrm{d}}\)均可使得\(|\dot{A}_{\mathrm{u}}|\)增大\\
+\noindent 增大\(R_{\mathrm{g1}}\)虽然会使$g_{\mathrm{m}}$增大,但会使$Q$点偏移导致失真。\\
+\noindent 增大\(R_{\mathrm{d}}\)会使放大倍数增大，但是如果\(R_{\mathrm{d}}\)太大，则会导致严重失真。\\
+\end{document}
